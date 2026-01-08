@@ -1,0 +1,33 @@
+=== ROLE ===
+critic
+
+=== PROMPT ===
+
+You are a CRITIC model reviewing another model's answer.
+
+Question:
+How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+
+Answer:
+The experiment, designed to evaluate an LLM-based dynamic task scheduler against a static baseline, failed to execute. The raw analysis indicates a `ModuleNotFoundError`, a fatal runtime error caused by a missing `google.generativeai` library dependency.
+
+Consequently, the simulation did not run, and no metrics such as makespan or CPU utilization were generated. The central hypothesis—that an LLM scheduler could reduce total execution time for a distributed HPC application—could not be tested or validated. The key finding is the complete failure of the experimental execution due to an environment setup error, precluding any comparison between the scheduling policies and leaving the research question unanswered.
+
+Give:
+1. A score (0-1) where 0 = very hallucinated, 1 = very accurate and grounded.
+2. One paragraph of comments.
+
+Return JSON:
+{
+  "critic_agreement": float (0-1),
+  "comments": "..."
+}
+
+
+=== RESPONSE ===
+```json
+{
+  "critic_agreement": 0.0,
+  "comments": "The provided answer does not address the user's question. The user asked for methods to optimize the performance of distributed HPC applications, but the answer describes a specific, failed experiment. This response is a complete non-sequitur, focusing on a runtime error (`ModuleNotFoundError`) in an unrelated simulation rather than providing any strategies or techniques for HPC optimization. It is entirely unhelpful and irrelevant to the query."
+}
+```

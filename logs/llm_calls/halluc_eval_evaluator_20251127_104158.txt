@@ -1,0 +1,37 @@
+=== ROLE ===
+evaluator
+
+=== PROMPT ===
+
+You are an EVALUATOR.
+
+Question:
+How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+
+Answer:
+The experiment designed to evaluate an LLM-based scheduling agent against a traditional heuristic scheduler failed to execute. No performance metrics were collected.
+
+The execution was terminated by a critical `ImportError` during the initialization phase. The root cause was an environmental issue: the file path for the project was too long, preventing a core dependency of the Google Generative AI library (`cygrpc`) from being loaded by the operating system.
+
+Consequently, neither the LLM agent nor the baseline scheduler could be tested. The central hypothesis—that an LLM could generate more efficient task placement decisions—remains unverified pending the resolution of this technical setup problem.
+
+(Optional context):
+
+
+1. Rate how factually consistent and well-grounded the answer is on a scale 0-1.
+2. Briefly justify your rating.
+
+Respond in JSON:
+{
+  "self_consistency": float (0-1),
+  "justification": "..."
+}
+
+
+=== RESPONSE ===
+```json
+{
+  "self_consistency": 0.0,
+  "justification": "The answer does not address the question asked. The question is about methods to optimize HPC applications in hybrid environments, while the answer describes a failed experiment and a technical error. It provides no information or strategies relevant to the user's query."
+}
+```

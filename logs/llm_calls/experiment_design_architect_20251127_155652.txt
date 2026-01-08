@@ -1,0 +1,184 @@
+=== ROLE ===
+architect
+
+=== PROMPT ===
+
+You are the ARCHITECT in a multi-LLM research lab.
+
+Goal: Design a SAFE, NOVEL, and EXECUTABLE experiment to explore:
+    "How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?"
+
+You MUST:
+- Minimize hallucinations.
+- Prefer experiments that can be run in Python with standard ML libraries.
+- If you assume something, be explicit in the method_overview.
+- Ground your design as much as possible in the prior-work context below, without copying text.
+
+You MUST NOT:
+- Invent or describe any fictional algorithms (e.g., "NeuroSort").
+
+STRICT IMPLEMENTATION RULES FOR `code_snippet`:
+- Do NOT import or call external LLM SDKs (no `openai`, `google.generativeai`, `vertexai`, etc.).
+- If LLM calls are needed, ALWAYS use:
+      from llm_agent import LLMAgent
+      llm = LLMAgent()
+      text = llm.ask(prompt_str, role="technician")
+- Assume `llm_agent.py` is in the project root.
+- Never import google.generativeai or llm_agent inside experiment code.
+- Do not write LLM-calling code in experiments.
+- All experiments must be self-contained python scripts with no external AI dependencies.
+- If the experiment logic needs inference, simulate with math, heuristics, RL, benchmarking, or dataset-driven code.
+- Return only runnable python code.
+- Prefer pure Python + typical ML libs (numpy, torch, sklearn, sentence-transformers).
+
+Relevant prior-work context (from PDFs / arXiv / notes; may be truncated):
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build up
+
+Return ONLY a JSON object with the structure:
+{
+  "hypothesis": "...",
+  "variables": {
+      "independent": [...],
+      "dependent": [...],
+      "constants": [...]
+  },
+  "metrics": [...],
+  "method_overview": "...",
+  "code_snippet": "..."
+}
+
+Field/domain: High performance computing.
+
+=== RESPONSE ===
+```json
+{
+  "hypothesis": "A Reinforcement Learning (RL) agent can learn a dynamic task scheduling policy that minimizes total job completion time for distributed HPC applications on a hybrid cloud-edge infrastructure, outperforming static heuristics like 'Cloud-Only' or 'Edge-First' by adapting to task-specific computational and data locality characteristics.",
+  "variables": {
+    "independent": [
+      "Task scheduling policy (e.g., 'Cloud-Only', 'Edge-First', 'RL-based')"
+    ],
+    "dependent": [
+      "Total application completion time",
+      "Total volume of data transferred between edge and cloud",
+      "Overall computational cost"
+    ],
+    "constants": [
+      "Simulated hybrid infrastructure topology (number of edge/cloud nodes, their compute power)",
+      "Simulated network characteristics (latency and bandwidth between nodes)",
+      "The set of HPC application tasks (defined as a Directed Acyclic Graph - DAG) and their properties (compute requirements, data dependencies)"
+    ]
+  },
+  "metrics": [
+    "total_completion_time (seconds)",
+    "total_data_transferred (GB)",
+    "simulated_cost ($) = (cloud_cpu_seconds * cloud_cost_per_sec) + (total_data_transferred_gb * cost_per_gb)"
+  ],
+  "method_overview": "This experiment will use a discrete-time simulation to model the execution of a distributed HPC application, represented as a Directed Acyclic Graph (DAG) of tasks, on a simulated hybrid cloud-edge environment. \n\nASSUMPTIONS:\n- The environment consists of two types of nodes: a pool of low-power, low-latency 'edge' nodes and a single high-power, high-latency 'cloud' node. This reflects the common architecture mentioned in the prior work where powerful cloud services (like EC2, Batch) are combined with distributed edge services.\n- Each task in the application workload is characterized by its computational load (CPU cycles) and the size of its input data. We assume the initial data for the first tasks resides at the edge.\n- Network performance (latency and bandwidth) between edge-edge, edge-cloud, and cloud-cloud nodes is simplified to constant values.\n\nMETHOD:\n1.  **Environment Simulation:** A Python class will simulate the hybrid environment, calculating the time taken for data transfer and computation based on where a task is placed.\n2.  **Workload Generation:** A synthetic workload (a list of tasks with varying compute and data sizes) will be generated to represent a typical distributed application.\n3.  **Benchmark Heuristics:** Two baseline schedulers will be implemented:\n    a.  **Cloud-Only:** All tasks are sent to the cloud. This incurs data transfer costs for tasks whose data originates at the edge.\n    b.  **Edge-First:** A greedy approach that schedules a task on the edge if its compute load is below a certain threshold; otherwise, it's offloaded to the cloud.\n4.  **RL-based Scheduler:** A Q-learning agent will be trained to make the scheduling decision for each task. \n    -   **State:** A discretized representation of the task's characteristics `(compute_load_bin, data_size_bin)`.\n    -   **Action:** `0` for schedule on Edge, `1` for schedule on Cloud.\n    -   **Reward:** The negative of the calculated completion time for that single task `-(computation_time + data_transfer_time)`. The agent's goal is to maximize cumulative reward, thereby minimizing total time.\n5.  **Evaluation:** After training the RL agent, all three policies ('Cloud-Only', 'Edge-First', and the trained 'RL-based' policy) will be run on the same test workload. The defined metrics (total completion time, data transfer, cost) will be recorded and compared to evaluate the hypothesis.",
+  "code_snippet": "import numpy as np\nimport collections\nimport time\n\n# --- Simulation Environment Configuration ---\n# Inspired by prior work: Cloud (e.g., EC2) is powerful but far,\n# Edge (e.g., Greengrass) is less powerful but close to data source.\nEDGE_COMPUTE_POWER = 2e9    # 2 G-ops/sec\nCLOUD_COMPUTE_POWER = 20e9  # 20 G-ops/sec (10x edge)\n\nEDGE_CLOUD_LATENCY = 0.05   # 50ms latency\nEDGE_CLOUD_BANDWIDTH = 1e8 # 100 Mbps bandwidth\n\n# Cost model (arbitrary units for comparison)\nCLOUD_COST_PER_SEC = 0.0001\nDATA_COST_PER_GB = 0.02\n\nclass HybridHPCEnv:\n    \"\"\"Simulates the time and cost of executing a single task on a hybrid platform.\"\"\"\n    def __init__(self):\n        pass\n\n    def _calculate_transfer_time(self, data_size_bytes):\n        if data_size_bytes == 0:\n            return 0\n        return EDGE_CLOUD_LATENCY + (data_size_bytes / EDGE_CLOUD_BANDWIDTH)\n\n    def step(self, action, task):\n        \"\"\"Calculates outcome of placing a task.\n        Action 0: Execute on Edge\n        Action 1: Execute on Cloud\n        Returns: (time_taken, data_transferred_gb, cost), reward\n        \"\"\"\n        compute_ops, data_size_bytes = task\n\n        if action == 0: # Execute on Edge\n            # Assume data is already at the edge, so no transfer time.\n            transfer_time = 0\n            compute_time = compute_ops / EDGE_COMPUTE_POWER\n            total_time = compute_time\n            data_transferred_gb = 0\n            cost = 0 # Assume edge compute is a sunk cost\n\n        elif action == 1: # Execute on Cloud\n            transfer_time = self._calculate_transfer_time(data_size_bytes)\n            compute_time = compute_ops / CLOUD_COMPUTE_POWER\n            total_time = transfer_time + compute_time\n            data_transferred_gb = data_size_bytes / 1e9\n            cost = (compute_time * CLOUD_COST_PER_SEC) + (data_transferred_gb * DATA_COST_PER_GB)\n        else:\n            raise ValueError(\"Invalid action\")\n\n        reward = -total_time # Agent's goal is to minimize time\n        return (total_time, data_transferred_gb, cost), reward\n\nclass QLearningAgent:\n    \"\"\"A simple tabular Q-Learning agent.\"\"\"\n    def __init__(self, actions, learning_rate=0.1, discount_factor=0.9, exploration_rate=1.0, exploration_decay=0.995):\n        self.q_table = collections.defaultdict(lambda: np.zeros(len(actions)))\n        self.actions = actions\n        self.lr = learning_rate\n        self.gamma = discount_factor\n        self.epsilon = exploration_rate\n        self.epsilon_decay = exploration_decay\n        self.min_epsilon = 0.01\n\n    def get_state(self, task):\n        \"\"\"Discretize task properties to create a manageable state.\"\"\"\n        compute_ops, data_size_bytes = task\n        # Bins: Low/Med/High compute; No/Low/High data\n        compute_bin = 0 if compute_ops < 5e9 else 1 if compute_ops < 15e9 else 2\n        data_bin = 0 if data_size_bytes == 0 else 1 if data_size_bytes < 5e7 else 2\n        return (compute_bin, data_bin)\n\n    def choose_action(self, state):\n        if np.random.rand() < self.epsilon:\n            return np.random.choice(self.actions)\n        return np.argmax(self.q_table[state])\n\n    def learn(self, state, action, reward):\n        old_value = self.q_table[state][action]\n        # Q-learning is off-policy, so no 'next_state' needed for this simple model\n        # We are just updating based on immediate reward.\n        new_value = old_value + self.lr * (reward - old_value)\n        self.q_table[state][action] = new_value\n\n    def decay_epsilon(self):\n        self.epsilon = max(self.min_epsilon, self.epsilon * self.epsilon_decay)\n\ndef run_experiment():\n    \"\"\"Main experiment function.\"\"\"\n    # 1. Generate workload\n    np.random.seed(42)\n    # Each task is (compute_operations, input_data_bytes)\n    workload = [(np.random.uniform(1, 30) * 1e9, np.random.uniform(0, 100) * 1e6) for _ in range(100)]\n    train_workload = workload[:80]\n    test_workload = workload[80:]\n\n    # 2. Initialize Environment and Agent\n    env = HybridHPCEnv()\n    agent = QLearningAgent(actions=[0, 1]) # 0: Edge, 1: Cloud\n\n    # 3. Train RL Agent\n    print(\"--- Training RL Agent ---\")\n    for episode in range(200):\n        for task in train_workload:\n            state = agent.get_state(task)\n            action = agent.choose_action(state)\n            _, reward = env.step(action, task)\n            agent.learn(state, action, reward)\n        agent.decay_epsilon()\n    print(\"Training complete.\")\n    agent.epsilon = 0 # Set to greedy for evaluation\n\n    # 4. Evaluate all policies\n    policies = {\n        \"Cloud-Only\": lambda task: 1,\n        \"Edge-First (Threshold: 5 G-ops)\": lambda task: 0 if task[0] < 5e9 else 1,\n        \"RL-based\": lambda task: agent.choose_action(agent.get_state(task))\n    }\n\n    print(\"\\n--- Evaluating Policies on Test Workload ---\")\n    results = {}\n    for name, policy_fn in policies.items():\n        total_time, total_data, total_cost = 0, 0, 0\n        for task in test_workload:\n            action = policy_fn(task)\n            (time_taken, data_gb, cost), _ = env.step(action, task)\n            total_time += time_taken\n            total_data += data_gb\n            total_cost += cost\n        results[name] = {\n            \"total_completion_time\": total_time,\n            \"total_data_transferred\": total_data,\n            \"simulated_cost\": total_cost\n        }\n\n    # 5. Print Results\n    for name, res in results.items():\n        print(f\"\\nPolicy: {name}\")\n        print(f\"  Total Completion Time: {res['total_completion_time']:.2f} s\")\n        print(f\"  Total Data Transferred: {res['total_data_transferred']:.2f} GB\")\n        print(f\"  Simulated Cost: ${res['simulated_cost']:.2f}\")\n\nif __name__ == \"__main__\":\n    run_experiment()\n"
+}
+```

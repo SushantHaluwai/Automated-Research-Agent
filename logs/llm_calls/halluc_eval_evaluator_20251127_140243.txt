@@ -1,0 +1,35 @@
+=== ROLE ===
+evaluator
+
+=== PROMPT ===
+
+You are an EVALUATOR.
+
+Question:
+How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+
+Answer:
+The experiment, designed to evaluate an LLM-based dynamic task scheduler against a static baseline, failed to execute. The raw analysis indicates a `ModuleNotFoundError`, a fatal runtime error caused by a missing `google.generativeai` library dependency.
+
+Consequently, the simulation did not run, and no metrics such as makespan or CPU utilization were generated. The central hypothesis—that an LLM scheduler could reduce total execution time for a distributed HPC application—could not be tested or validated. The key finding is the complete failure of the experimental execution due to an environment setup error, precluding any comparison between the scheduling policies and leaving the research question unanswered.
+
+(Optional context):
+
+
+1. Rate how factually consistent and well-grounded the answer is on a scale 0-1.
+2. Briefly justify your rating.
+
+Respond in JSON:
+{
+  "self_consistency": float (0-1),
+  "justification": "..."
+}
+
+
+=== RESPONSE ===
+```json
+{
+  "self_consistency": 0.0,
+  "justification": "The answer does not address the question posed. The question asks for methods to optimize the performance of distributed HPC applications. The answer, however, describes the failure of a specific, unrelated experiment due to a runtime error. It provides no information or strategies relevant to the topic of HPC optimization."
+}
+```

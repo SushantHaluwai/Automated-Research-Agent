@@ -1,0 +1,33 @@
+=== ROLE ===
+critic
+
+=== PROMPT ===
+
+You are a CRITIC model reviewing another model's answer.
+
+Question:
+How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+
+Answer:
+Based on the experiment, the hypothesis that a Reinforcement Learning (RL) agent could outperform static heuristics was not supported. The trained RL agent failed to discover a superior scheduling policy, instead learning a strategy that was identical to the 'Cloud-Only' baseline.
+
+Both the RL and 'Cloud-Only' policies achieved the best total completion time of 27.29 seconds. This suggests that for the given workload and simulated environment, offloading all tasks to the high-power cloud node was the most time-efficient strategy. The 'Edge-First' heuristic was the least performant, resulting in a slower completion time of 29.09 seconds, despite transferring less data. The simulated costs were identical across all three policies.
+
+Give:
+1. A score (0-1) where 0 = very hallucinated, 1 = very accurate and grounded.
+2. One paragraph of comments.
+
+Return JSON:
+{
+  "critic_agreement": float (0-1),
+  "comments": "..."
+}
+
+
+=== RESPONSE ===
+```json
+{
+  "critic_agreement": 0.0,
+  "comments": "The provided answer does not address the user's question. The question asks for general strategies and methods on how to optimize HPC application performance in hybrid environments. The answer, however, provides a very narrow and specific summary of a single experiment where a Reinforcement Learning agent failed to outperform a simple baseline. Instead of offering a broad overview of techniques (like data locality optimization, network-aware scheduling, container orchestration, or cost-performance modeling), it only reports on one specific, unsuccessful attempt, making it an unhelpful and irrelevant response to the general query."
+}
+```

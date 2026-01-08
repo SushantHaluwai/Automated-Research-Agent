@@ -1,0 +1,183 @@
+=== ROLE ===
+architect
+
+=== PROMPT ===
+
+You are the ARCHITECT in a multi-LLM research lab.
+
+Goal: Design a SAFE, NOVEL, and EXECUTABLE experiment to explore:
+    "How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?"
+
+You MUST:
+- Minimize hallucinations.
+- Prefer experiments that can be run in Python with standard ML libraries.
+- If you assume something, be explicit in the method_overview.
+- Ground your design as much as possible in the prior-work context below, without copying text.
+
+You MUST NOT:
+- Invent or describe any fictional algorithms (e.g., "NeuroSort").
+
+STRICT IMPLEMENTATION RULES FOR `code_snippet`:
+- Do NOT import or call external LLM SDKs (no `openai`, `google.generativeai`, `vertexai`, etc.).
+- If LLM calls are needed, ALWAYS use:
+      from llm_agent import LLMAgent
+      llm = LLMAgent()
+      text = llm.ask(prompt_str, role="technician")
+- Assume `llm_agent.py` is in the project root.
+- Prefer pure Python + typical ML libs (numpy, torch, sklearn, sentence-transformers).
+
+Relevant prior-work context (from PDFs / arXiv / notes; may be truncated):
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] terization of the
+repositories. However, we did not look into how applications
+in the edge or HPC domains are being built.
+WorkflowHub [10] is a recent registry of 800+ computa-
+tional workflows. Our dataset provides no insight into this type
+of workflow, thus WorkflowHub is inherently different from
+our work, and both may be of interest to the HPC community.
+Others have analyzed specific cloud architectures for
+edge [11]–[13] and HPC [14]–[16], but these have only looked
+at single scenarios and not at a large set of real architectures.
+Our study complements these works, with a novel characteri-
+zation of real HPC and edge architectures in AWS.
+VI. C ONCLUSIONS
+We analyzed a recent dataset of 396 cloud architectures
+and generated a curated set of architectures that contain HPC
+or edge components. To the best of our knowledge, this
+resulting dataset is the first dataset of real cloud architectures
+(in AWS) pertaining to these communities. We characterized
+and analyzed the architectures, seeking to understand how
+industry builds their HPC and edge solutions in the cloud.
+From this, we distil several insights that we hope will be
+useful to practitioners and researchers. We have released our
+processing scripts to aid in reproducibility and facilitate re-use.
+REFERENCES
+[1] AWS Documentation, “AWS well-architected framework,” https:
+//docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html,
+last accessed: June 20, 2025.
+[2] S. Satija, C. Ye, R. Kosgi, A. Jain, R. Kankari
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] terization of the
+repositories. However, we did not look into how applications
+in the edge or HPC domains are being built.
+WorkflowHub [10] is a recent registry of 800+ computa-
+tional workflows. Our dataset provides no insight into this type
+of workflow, thus WorkflowHub is inherently different from
+our work, and both may be of interest to the HPC community.
+Others have analyzed specific cloud architectures for
+edge [11]–[13] and HPC [14]–[16], but these have only looked
+at single scenarios and not at a large set of real architectures.
+Our study complements these works, with a novel characteri-
+zation of real HPC and edge architectures in AWS.
+VI. C ONCLUSIONS
+We analyzed a recent dataset of 396 cloud architectures
+and generated a curated set of architectures that contain HPC
+or edge components. To the best of our knowledge, this
+resulting dataset is the first dataset of real cloud architectures
+(in AWS) pertaining to these communities. We characterized
+and analyzed the architectures, seeking to understand how
+industry builds their HPC and edge solutions in the cloud.
+From this, we distil several insights that we hope will be
+useful to practitioners and r
+
+Return ONLY a JSON object with the structure:
+{
+  "hypothesis": "...",
+  "variables": {
+      "independent": [...],
+      "dependent": [...],
+      "constants": [...]
+  },
+  "metrics": [...],
+  "method_overview": "...",
+  "code_snippet": "..."
+}
+
+Field/domain: High Performance Computing.
+
+=== RESPONSE ===
+```json
+{
+  "hypothesis": "An LLM-based agent can generate more efficient task scheduling policies for distributed HPC applications on hybrid cloud/edge infrastructure compared to traditional heuristics. By reasoning over textual descriptions of the computational workflow (as a DAG) and the heterogeneous environment's state (node specs, network topology), the LLM can produce schedules that better optimize for makespan (total execution time) and data locality.",
+  "variables": {
+    "independent": [
+      "Task Scheduling Policy Generator: The algorithm used to assign tasks to compute nodes. This will include: ",
+      "1. LLM-based scheduler (the experimental group).",
+      "2. Heuristic-based baseline scheduler (e.g., 'Greedy-Fastest-Node', which assigns all tasks to the most powerful compute node).",
+      "3. Heuristic-based baseline scheduler (e.g., 'Random', which assigns tasks to nodes randomly)."
+    ],
+    "dependent": [
+      "Workflow Makespan (seconds): Total simulated time from the start of the first task to the completion of the final task.",
+      "Total Data Transfer Volume (Gigabytes): The sum of all data moved between different compute nodes during the workflow execution.",
+      "Total Computational Cost (Core-hours): The sum of each task's execution time multiplied by the number of cores on its assigned node."
+    ],
+    "constants": [
+      "Simulated Infrastructure Topology: The fixed set of cloud and edge nodes, their computational specifications (e.g., core count, performance factor), and the network characteristics (latency, bandwidth) between them.",
+      "Set of HPC Workflows: A predefined collection of synthetic computational workflows, represented as Directed Acyclic Graphs (DAGs), with varying complexities, task sizes, and data dependencies.",
+      "Simulation Model: The underlying discrete-event simulation logic that calculates task execution times and data transfer delays."
+    ]
+  },
+  "metrics": [
+    "Makespan (Primary): To measure the overall speed and efficiency of the schedule. A lower makespan is better.",
+    "Data Transfer Volume (Secondary): To measure network overhead. Lower is better, indicating good data locality.",
+    "Computational Cost (Secondary): To measure the total resource consumption, acting as a proxy for financial cost. Lower is better."
+  ],
+  "method_overview": "This experiment will be conducted within a Python-based discrete-event simulator to model a hybrid cloud/edge computing environment. \n\n**Assumptions:**\n1. We assume that a complex distributed HPC application can be accurately abstracted as a Directed Acyclic Graph (DAG), where nodes represent computational tasks and edges represent data dependencies.\n2. We assume that the performance characteristics of heterogeneous compute nodes (cloud servers, edge devices) and the network links connecting them can be modeled with sufficient fidelity for comparative analysis.\n\n**Method:**\n1. **Environment & Workflow Synthesis:** A fixed hybrid infrastructure will be defined (e.g., 2 powerful cloud nodes, 10 heterogeneous edge nodes) with static network properties. A suite of 50 synthetic DAGs representing different HPC workloads (e.g., I/O-bound, compute-bound, parallel fan-out) will be generated.\n2. **Policy Generation:** For each DAG, we will generate a task placement schedule (a mapping of each task to a specific node) using three different methods: two baseline heuristics (e.g., placing all tasks on the fastest cloud node; random placement) and the experimental LLM-based method.\n3. **LLM Interaction:** The LLM-based scheduler will function by formatting the entire problem—the DAG structure, task requirements, node specifications, and network topology—into a detailed text prompt. An LLM agent (`LLMAgent`) will be queried with this prompt, which instructs it to return a JSON object representing the task-to-node assignment.\n4. **Simulation & Measurement:** Each generated schedule will be executed within the simulator for its corresponding DAG. The simulation will run until the workflow is complete, recording the key metrics: makespan, total data transferred, and computational cost.\n5. **Analysis:** The performance metrics from the LLM-generated schedules will be statistically compared against the metrics from the baseline schedulers across the entire set of workflows. This will allow us to evaluate the hypothesis and identify the types of workloads where the LLM approach provides the most significant advantage.",
+  "code_snippet": "import json\nimport numpy as np\nfrom llm_agent import LLMAgent\n\ndef generate_llm_schedule(workflow_dag: dict, environment_desc: dict) -> dict:\n    \"\"\"\n    Uses an LLM agent to generate a task schedule for a given workflow and environment.\n\n    Args:\n        workflow_dag: A dictionary representing the computational DAG.\n        environment_desc: A dictionary describing the hybrid cloud/edge infrastructure.\n\n    Returns:\n        A dictionary mapping task IDs to assigned node IDs.\n    \"\"\"\n    llm = LLMAgent()\n\n    # Construct a detailed, structured prompt for the LLM\n    prompt_template = f\"\"\"\n    You are an expert scheduler for a High-Performance Computing (HPC) system that spans cloud and edge devices. Your goal is to assign tasks to nodes to minimize the total completion time (makespan).\n\n    Analyze the following environment and workflow, then generate a placement schedule.\n\n    **ENVIRONMENT:**\n    {json.dumps(environment_desc, indent=2)}\n\n    **WORKFLOW DAG:**\n    {json.dumps(workflow_dag, indent=2)}\n\n    **INSTRUCTIONS:**\n    1. Consider both computation time on each node and the data transfer time between nodes for tasks with dependencies.\n    2. Edge nodes are less powerful but may be closer to data sources (lower latency between them).\n    3. Cloud nodes are powerful but have high latency to edge nodes.\n    4. Provide your final schedule as a single, valid JSON object mapping each task ID from the workflow to a node ID from the environment.\n    Example format: {{\"task_A\": \"cloud-gpu-1\", \"task_B\": \"edge-device-3\", ...}}\n    \"\"\"\n\n    print(\"Querying LLM for schedule...\")\n    response_text = llm.ask(prompt_template, role=\"technician\")\n\n    try:\n        schedule = json.loads(response_text)\n        # Basic validation: ensure all tasks are scheduled\n        if set(schedule.keys()) == set(workflow_dag['tasks'].keys()):\n            print(\"Received valid schedule from LLM.\")\n            return schedule\n        else:\n            print(\"Error: LLM schedule is missing tasks. Falling back.\")\n            return None\n    except json.JSONDecodeError:\n        print(\"Error: LLM returned invalid JSON. Falling back.\")\n        return None\n\n# Example Usage (within the main experiment script)\nif __name__ == '__main__':\n    # This would be loaded from a file or generated programmatically\n    sample_workflow = {\n        'tasks': {\n            'T1_DataIngest': {'compute': 10, 'outputs': {'T2_Preprocess': 100}},\n            'T2_Preprocess': {'compute': 50, 'outputs': {'T3_ModelInference': 50}},\n            'T3_ModelInference': {'compute': 200, 'outputs': {}}\n        }\n    }\n\n    sample_environment = {\n        'nodes': {\n            'cloud-1': {'cores': 32, 'perf_factor': 1.0},\n            'edge-1': {'cores': 4, 'perf_factor': 0.2}\n        },\n        'network_gbps': {\n            ('cloud-1', 'edge-1'): 1.0\n        }\n    }\n\n    llm_schedule = generate_llm_schedule(sample_workflow, sample_environment)\n\n    if llm_schedule:\n        print(\"\\nGenerated LLM Schedule:\")\n        for task, node in llm_schedule.items():\n            print(f\"  - {task} -> {node}\")\n"
+}
+```

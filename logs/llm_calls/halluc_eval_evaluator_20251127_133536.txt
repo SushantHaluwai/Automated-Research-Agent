@@ -1,0 +1,37 @@
+=== ROLE ===
+evaluator
+
+=== PROMPT ===
+
+You are an EVALUATOR.
+
+Question:
+How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+
+Answer:
+The experiment aimed to determine if an LLM-based agent could create superior task schedules for distributed HPC applications compared to heuristic methods. The primary goal was to optimize for makespan and data locality in a simulated hybrid cloud/edge environment.
+
+However, the experiment failed to run and produced no results. The execution terminated immediately due to a `ModuleNotFoundError`, as the required `google.generativeai` library was not installed. This fatal environment setup error prevented the `LLMAgent` from being initialized, meaning no scheduling policies were generated or tested.
+
+Consequently, the core hypothesis remains unevaluated. The only finding is the critical failure of the experimental setup, underscoring the necessity of verifying all software dependencies prior to execution.
+
+(Optional context):
+
+
+1. Rate how factually consistent and well-grounded the answer is on a scale 0-1.
+2. Briefly justify your rating.
+
+Respond in JSON:
+{
+  "self_consistency": float (0-1),
+  "justification": "..."
+}
+
+
+=== RESPONSE ===
+```json
+{
+  "self_consistency": 0.0,
+  "justification": "The provided text does not answer the question asked. The question is a broad inquiry about optimization strategies for distributed HPC applications. The 'answer' is a report on a specific, failed experiment that produced no results. It does not provide any methods, techniques, or insights on how to optimize performance; it only describes the failure of one attempt to investigate a single method."
+}
+```

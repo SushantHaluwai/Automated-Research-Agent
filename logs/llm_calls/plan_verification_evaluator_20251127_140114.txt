@@ -1,0 +1,183 @@
+=== ROLE ===
+evaluator
+
+=== PROMPT ===
+
+You are a VERIFIER in a chain-of-verification loop.
+
+Goals:
+1. Check if the proposed experiment is consistent with prior work.
+2. Detect obvious logical errors or missing baselines.
+3. Suggest concrete fixes.
+
+Research context (from PDFs / arXiv / notes):
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] terization of the
+repositories. However, we did not look into how applications
+in the edge or HPC domains are being built.
+WorkflowHub [10] is a recent registry of 800+ computa-
+tional workflows. Our dataset provides no insight into this type
+of workflow, thus WorkflowHub is inherently different from
+our work, and both may be of interest to the HPC community.
+Others have analyzed specific cloud architectures for
+edge [11]–[13] and HPC [14]–[16], but these have only looked
+at single scenarios and not at a large set of real architectures.
+Our study complements these works, with a novel characteri-
+zation of real HPC and edge architectures in AWS.
+VI. C ONCLUSIONS
+We analyzed a recent dataset of 396 cloud architectures
+and generated a curated set of architectures that contain HPC
+or edge components. To the best of our knowledge, this
+resulting dataset is the first dataset of real cloud architectures
+(in AWS) pertaining to these communities. We characterized
+and analyzed the architectures, seeking to understand how
+industry builds their HPC and edge solutions in the cloud.
+From this, we distil several insights that we hope will be
+useful to practitioners and r
+
+Proposed plan:
+- Question: How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+- Hypothesis: An LLM-based dynamic task scheduler, by reasoning over real-time telemetry from a simulated hybrid cloud/edge environment and metadata about computational sub-tasks, can reduce the total execution time of a distributed HPC application compared to a static scheduling policy.
+- Method: This experiment evaluates an LLM's capability as a real-time resource scheduler for a distributed HPC application. 
+
+1. **Environment Simulation:** We will create a discrete-event simulation in Python. This simulation will model a hybrid environment with two types of compute nodes: a high-capacity 'CloudNode' and several lower-capacity 'EdgeNodes'. A 'Network' class will simulate latency and bandwidth constraints, reflecting the typical high-latency link between cloud and edge, as mentioned in the prior work's discussion of complex architectures combining services like EC2 (cloud) and IoT Core (edge).
+
+2. **Workload:** The HPC application will be a representative, divisible task, such as block matrix multiplication. The total workload is pre-partitioned into numerous independent sub-tasks, each with associated metadata (e.g., computational cost, input data size).
+
+3. **Schedulers:**
+    - **Baseline (Static):** A simple scheduler that assigns a fixed ratio of sub-tasks to the cloud and the rest to the edge nodes at the beginning of the experiment.
+    - **Experimental (LLM-based):** A dynamic scheduler that iterates through the queue of sub-tasks. For each sub-task, it generates a prompt containing the real-time state of the entire system (e.g., current queue depth and CPU load of each node) and the sub-task's metadata. This prompt is sent to an LLM agent, which reasons over the data and returns the optimal node for placement. The simulation then dispatches the task accordingly.
+
+4. **Execution & Analysis:** The simulation will be run for the entire workload under both scheduling policies. We will collect the defined metrics (e.g., makespan, utilization) for each run. By comparing the results, we can determine if the LLM's reasoning-based approach provides a performance benefit over a static resource allocation strategy.
+
+**Assumptions:** We assume the LLM agent (`LLMAgent`) can effectively parse a structured (e.g., JSON-like) text prompt describing the system state and can reliably return a parsable response indicating a valid node ID. We also assume that our simulation of compute capacity and network latency provides a reasonable abstraction of real-world performance dynamics for this specific problem.
+- Metrics: ['makespan_seconds', 'avg_cpu_utilization_percent', 'total_data_transferred_gb', 'task_wait_time_seconds_avg']
+- Variables: {'independent': ['Task Scheduling Policy: The algorithm used to assign computational sub-tasks to available nodes. Levels: 1) LLM-based Dynamic Scheduler, 2) Static Partitioning Scheduler (e.g., 80% of tasks to cloud, 20% to edge).'], 'dependent': ['Total Application Execution Time (Makespan): Wall-clock time from the start of the first sub-task to the completion of the last sub-task.', 'Average Node Utilization: The mean percentage of time compute nodes are busy processing tasks.', 'Total Network Data Transfer: The cumulative amount of data moved between the cloud and edge nodes to execute the workload.'], 'constants': ['Total Computational Workload: The size and number of sub-tasks (e.g., a 100x100 block matrix multiplication, split into 100 sub-tasks).', 'Simulated Environment Topology: The number and characteristics of cloud and edge nodes (e.g., 1 high-power cloud node, 4 low-power edge nodes).', 'Simulated Network Characteristics: Baseline latency and bandwidth between nodes (e.g., low latency between edge nodes, high latency between edge and cloud).']}
+
+Respond in markdown with sections:
+- Checks
+- Detected issues
+- Suggested fixes
+
+
+=== RESPONSE ===
+### Checks
+
+1.  **Consistency with Prior Work:** The proposed experiment is consistent with the provided research context. The prior work characterizes the existence and complexity of real-world HPC and Edge architectures in the cloud, noting the combination of services like EC2 (cloud) and IoT (edge). The paper explicitly states it did not analyze how applications are built or run in these environments. This proposal directly addresses that gap by investigating *how to optimize* an application's performance in a simulated hybrid cloud/edge environment, making it a logical and valuable next step.
+2.  **Methodological Soundness:** The overall experimental design using a discrete-event simulation to compare scheduling policies is sound. The choice of a divisible workload (block matrix multiplication) is appropriate for this type of scheduling problem. The defined metrics (makespan, utilization, etc.) are standard and relevant for evaluating scheduler performance.
+3.  **Clarity:** The hypothesis, variables, and general method are clearly articulated. The distinction between the static baseline and the dynamic LLM scheduler is well-defined.
+
+### Detected Issues
+
+1.  **Missing Crucial Baseline:** The proposed baseline is a *static* scheduler that pre-allocates tasks. This is a weak baseline. A more realistic and challenging comparison would be against a simple, non-AI *dynamic* scheduler (e.g., a "Least Loaded" or "Shortest Queue" heuristic). Without this, the experiment only proves the LLM is better than a naive approach, not that it's a genuinely superior dynamic scheduling solution.
+2.  **Unaccounted for LLM Latency:** The experimental plan states the LLM is queried for *each* sub-task. Real-world LLM API calls have significant latency (hundreds to thousands of milliseconds). This scheduling overhead is not mentioned in the simulation plan. If the sub-tasks are small, the cumulative latency from making thousands of LLM calls could dominate the total execution time, potentially making the LLM scheduler perform worse than the baseline regardless of its decision quality.
+3.  **Ignoring Economic Cost:** The experiment focuses solely on performance metrics like time and utilization. A primary driver for hybrid/edge computing is managing cost (e.g., data egress costs, compute instance pricing). Furthermore, the LLM scheduler itself incurs a significant operational cost through API calls. Ignoring these economic factors provides an incomplete picture of the scheduler's practical viability.
+4.  **Missing Boundary Condition Baselines:** The experiment doesn't propose testing "cloud-only" or "edge-only" scheduling. Without these runs, it's difficult to quantify the fundamental benefit of using a hybrid architecture in the first place for this specific workload and simulated environment.
+
+### Suggested Fixes
+
+1.  **Add a Heuristic Dynamic Baseline:**
+    *   **Action:** Implement a third scheduler policy: "Heuristic Dynamic Scheduler".
+    *   **Details:** This scheduler would, for each task, query the simulated state of all nodes (like the LLM scheduler does) but apply a simple, fast, non-AI rule to make a decision. A common heuristic is "Shortest Queue" or "Least Loaded," where the task is assigned to the node with the fewest tasks currently in its queue or the lowest CPU utilization. This creates a much stronger and more realistic point of comparison for the LLM's reasoning capabilities.
+
+2.  **Model Scheduling Overhead:**
+    *   **Action:** Modify the simulation to account for the scheduler's decision-making time.
+    *   **Details:** For the LLM-based scheduler, introduce a fixed or variable delay (e.g., add 500ms of "thinking time") every time it is invoked to dispatch a task. For the heuristic and static schedulers, this delay can be near-zero (e.g., 1ms). This ensures a fair comparison of the total makespan, including the overhead introduced by the scheduling logic itself.
+
+3.  **Incorporate Cost Metrics:**
+    *   **Action:** Add cost-related metrics to the `dependent` variables.
+    *   **Details:** Track and report the following:
+        *   `total_scheduling_cost`: (Number of LLM queries) * (Cost per query).
+        *   `total_compute_cost`: Sum of (Node runtime * Node cost per second) for all nodes.
+        *   `total_data_transfer_cost`: (Total data transferred between cloud/edge) * (Cost per GB).
+        This will allow for a more comprehensive analysis of the trade-offs between performance and cost.
+
+4.  **Add Cloud-Only and Edge-Only Baselines:**
+    *   **Action:** Add two more experimental runs to establish performance boundaries.
+    *   **Details:**
+        1.  **Cloud-Only:** Run the entire simulation with all tasks being sent to the `CloudNode`.
+        2.  **Edge-Only:** Run the entire simulation with all tasks being distributed (e.g., round-robin) among the `EdgeNodes` only.
+        These results will help contextualize the performance of the hybrid schedulers and demonstrate the scenarios where a hybrid approach is beneficial.

@@ -1,0 +1,35 @@
+=== ROLE ===
+critic
+
+=== PROMPT ===
+
+You are a CRITIC model reviewing another model's answer.
+
+Question:
+How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+
+Answer:
+The experiment aimed to determine if an LLM-based agent could create superior task schedules for distributed HPC applications compared to heuristic methods. The primary goal was to optimize for makespan and data locality in a simulated hybrid cloud/edge environment.
+
+However, the experiment failed to run and produced no results. The execution terminated immediately due to a `ModuleNotFoundError`, as the required `google.generativeai` library was not installed. This fatal environment setup error prevented the `LLMAgent` from being initialized, meaning no scheduling policies were generated or tested.
+
+Consequently, the core hypothesis remains unevaluated. The only finding is the critical failure of the experimental setup, underscoring the necessity of verifying all software dependencies prior to execution.
+
+Give:
+1. A score (0-1) where 0 = very hallucinated, 1 = very accurate and grounded.
+2. One paragraph of comments.
+
+Return JSON:
+{
+  "critic_agreement": float (0-1),
+  "comments": "..."
+}
+
+
+=== RESPONSE ===
+```json
+{
+  "critic_agreement": 0.0,
+  "comments": "The provided response completely fails to answer the user's question. Instead of providing strategies for optimizing HPC applications, it gives a meta-report about a failed internal experiment, citing a `ModuleNotFoundError`. This is not a valid answer; it is a description of its own execution failure and is entirely irrelevant to the user's prompt."
+}
+```

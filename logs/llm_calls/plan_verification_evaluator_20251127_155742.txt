@@ -1,0 +1,177 @@
+=== ROLE ===
+evaluator
+
+=== PROMPT ===
+
+You are a VERIFIER in a chain-of-verification loop.
+
+Goals:
+1. Check if the proposed experiment is consistent with prior work.
+2. Detect obvious logical errors or missing baselines.
+3. Suggest concrete fixes.
+
+Research context (from PDFs / arXiv / notes):
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build up
+
+Proposed plan:
+- Question: How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+- Hypothesis: A Reinforcement Learning (RL) agent can learn a dynamic task scheduling policy that minimizes total job completion time for distributed HPC applications on a hybrid cloud-edge infrastructure, outperforming static heuristics like 'Cloud-Only' or 'Edge-First' by adapting to task-specific computational and data locality characteristics.
+- Method: This experiment will use a discrete-time simulation to model the execution of a distributed HPC application, represented as a Directed Acyclic Graph (DAG) of tasks, on a simulated hybrid cloud-edge environment. 
+
+ASSUMPTIONS:
+- The environment consists of two types of nodes: a pool of low-power, low-latency 'edge' nodes and a single high-power, high-latency 'cloud' node. This reflects the common architecture mentioned in the prior work where powerful cloud services (like EC2, Batch) are combined with distributed edge services.
+- Each task in the application workload is characterized by its computational load (CPU cycles) and the size of its input data. We assume the initial data for the first tasks resides at the edge.
+- Network performance (latency and bandwidth) between edge-edge, edge-cloud, and cloud-cloud nodes is simplified to constant values.
+
+METHOD:
+1.  **Environment Simulation:** A Python class will simulate the hybrid environment, calculating the time taken for data transfer and computation based on where a task is placed.
+2.  **Workload Generation:** A synthetic workload (a list of tasks with varying compute and data sizes) will be generated to represent a typical distributed application.
+3.  **Benchmark Heuristics:** Two baseline schedulers will be implemented:
+    a.  **Cloud-Only:** All tasks are sent to the cloud. This incurs data transfer costs for tasks whose data originates at the edge.
+    b.  **Edge-First:** A greedy approach that schedules a task on the edge if its compute load is below a certain threshold; otherwise, it's offloaded to the cloud.
+4.  **RL-based Scheduler:** A Q-learning agent will be trained to make the scheduling decision for each task. 
+    -   **State:** A discretized representation of the task's characteristics `(compute_load_bin, data_size_bin)`.
+    -   **Action:** `0` for schedule on Edge, `1` for schedule on Cloud.
+    -   **Reward:** The negative of the calculated completion time for that single task `-(computation_time + data_transfer_time)`. The agent's goal is to maximize cumulative reward, thereby minimizing total time.
+5.  **Evaluation:** After training the RL agent, all three policies ('Cloud-Only', 'Edge-First', and the trained 'RL-based' policy) will be run on the same test workload. The defined metrics (total completion time, data transfer, cost) will be recorded and compared to evaluate the hypothesis.
+- Metrics: ['total_completion_time (seconds)', 'total_data_transferred (GB)', 'simulated_cost ($) = (cloud_cpu_seconds * cloud_cost_per_sec) + (total_data_transferred_gb * cost_per_gb)']
+- Variables: {'independent': ["Task scheduling policy (e.g., 'Cloud-Only', 'Edge-First', 'RL-based')"], 'dependent': ['Total application completion time', 'Total volume of data transferred between edge and cloud', 'Overall computational cost'], 'constants': ['Simulated hybrid infrastructure topology (number of edge/cloud nodes, their compute power)', 'Simulated network characteristics (latency and bandwidth between nodes)', 'The set of HPC application tasks (defined as a Directed Acyclic Graph - DAG) and their properties (compute requirements, data dependencies)']}
+
+Respond in markdown with sections:
+- Checks
+- Detected issues
+- Suggested fixes
+
+
+=== RESPONSE ===
+### Checks
+
+1.  **Consistency with Prior Work:** The proposed experiment is consistent with the research context. The provided paper establishes that real-world architectures combine HPC services (analogous to the "cloud node") and edge services. The research question of how to optimize scheduling across this hybrid infrastructure is a logical and relevant next step following the characterization study. The simplified model of a powerful, high-latency cloud and less powerful, low-latency edge nodes aligns with the general architectural patterns described.
+2.  **Clarity of Hypothesis and Method:** The hypothesis is clear and testable. The method of using a discrete-time simulation is appropriate for this type of scheduling problem. The choice of baselines ('Cloud-Only', 'Edge-First') provides a basic performance envelope for comparison.
+3.  **Metrics and Variables:** The defined metrics (completion time, data transfer, cost) and variables (independent, dependent, constants) are relevant and well-defined for evaluating the hypothesis.
+
+### Detected issues
+
+1.  **Logical Error: Myopic Reward Function:** The proposed reward function, `Reward = -(computation_time + data_transfer_time)` for a single task, is myopic. The agent learns to minimize the completion time of each individual task, which does not guarantee the minimization of the *total completion time of the entire application (DAG)*. A locally optimal decision for one task (e.g., running a small task quickly on the edge) could create a data transfer bottleneck for a subsequent, dependent task, leading to a globally suboptimal schedule.
+2.  **Logical Error: Insufficient State Representation:** The state is defined as `(compute_load_bin, data_size_bin)`, which only describes the current task. A scheduling agent cannot make an informed decision without knowing the current state of the system, such as the load on the cloud and edge nodes (i.e., when they will be free) and the location of the task's input data (which affects data transfer time). The current formulation makes the problem stateless from the agent's perspective, which is incorrect for a dynamic scheduling problem.
+3.  **Missing Baselines:**
+    *   An **'Edge-Only'** baseline is missing. Including both 'Cloud-Only' and 'Edge-Only' provides the full performance range of the two extreme static policies.
+    *   The proposed baselines are too simple. For DAG scheduling on heterogeneous systems, a much stronger and widely recognized baseline is the **HEFT (Heterogeneous Earliest Finish Time)** algorithm. Comparing only against 'Cloud-Only' and a simple greedy heuristic makes it too easy for the RL agent to show improvement, potentially overstating its effectiveness.
+4.  **Inadequate RL Algorithm for Scaling:** While Q-learning is a good starting point, its reliance on a discrete state-action table makes it unsuitable for more realistic scenarios. If the state representation is improved to include system status (as suggested in issue #2), the state space will become too large and potentially continuous, making a tabular Q-learning approach infeasible.
+
+### Suggested fixes
+
+1.  **Fix the Reward Function:** Modify the reward to be non-myopic.
+    *   **Concrete Fix:** Implement a sparse reward system. The agent receives a reward only at the end of an episode (after the entire DAG has been scheduled and executed). The reward should be the negative of the total completion time (makespan) of the entire application: `Reward = - (DAG_finish_time - DAG_start_time)`. This directly aligns the agent's objective with the global optimization goal.
+2.  **Enrich the State Representation:** The agent's state must include system context.
+    *   **Concrete Fix:** Expand the state vector to include both task and system information. A more effective state would be a tuple or vector like: `State = (task_compute_req, task_data_size, location_of_parent_data, cloud_node_ready_time, earliest_edge_node_ready_time)`. This provides the agent with the critical information needed to estimate the earliest finish time on each resource type.
+3.  **Add Stronger Baselines:** The experiment needs more comprehensive and challenging baselines for a credible evaluation.
+    *   **Concrete Fix 1:** Implement an **'Edge-Only'** policy where all tasks are assigned to edge nodes.
+    *   **Concrete Fix 2:** Implement the **HEFT (Heterogeneous Earliest Finish Time)** heuristic. This algorithm is a standard, strong baseline for static DAG scheduling and would provide a much more meaningful comparison for the RL agent's performance.
+4.  **Upgrade the RL Algorithm:** To handle the enriched state space, a more advanced RL algorithm is necessary.
+    *   **Concrete Fix:** Replace tabular Q-learning with a neural network-based function approximator, such as a **Deep Q-Network (DQN)**. A DQN can handle a larger, continuous state space (as proposed in fix #2) and can learn more complex policies than a simple table-based approach. This change is essential for the method to be scalable and effective.

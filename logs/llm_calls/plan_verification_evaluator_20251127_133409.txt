@@ -1,0 +1,179 @@
+=== ROLE ===
+evaluator
+
+=== PROMPT ===
+
+You are a VERIFIER in a chain-of-verification loop.
+
+Goals:
+1. Check if the proposed experiment is consistent with prior work.
+2. Detect obvious logical errors or missing baselines.
+3. Suggest concrete fixes.
+
+Research context (from PDFs / arXiv / notes):
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] terization of the
+repositories. However, we did not look into how applications
+in the edge or HPC domains are being built.
+WorkflowHub [10] is a recent registry of 800+ computa-
+tional workflows. Our dataset provides no insight into this type
+of workflow, thus WorkflowHub is inherently different from
+our work, and both may be of interest to the HPC community.
+Others have analyzed specific cloud architectures for
+edge [11]–[13] and HPC [14]–[16], but these have only looked
+at single scenarios and not at a large set of real architectures.
+Our study complements these works, with a novel characteri-
+zation of real HPC and edge architectures in AWS.
+VI. C ONCLUSIONS
+We analyzed a recent dataset of 396 cloud architectures
+and generated a curated set of architectures that contain HPC
+or edge components. To the best of our knowledge, this
+resulting dataset is the first dataset of real cloud architectures
+(in AWS) pertaining to these communities. We characterized
+and analyzed the architectures, seeking to understand how
+industry builds their HPC and edge solutions in the cloud.
+From this, we distil several insights that we hope will be
+useful to practitioners and researchers. We have released our
+processing scripts to aid in reproducibility and facilitate re-use.
+REFERENCES
+[1] AWS Documentation, “AWS well-architected framework,” https:
+//docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html,
+last accessed: June 20, 2025.
+[2] S. Satija, C. Ye, R. Kosgi, A. Jain, R. Kankari
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] terization of the
+repositories. However, we did not look into how applications
+in the edge or HPC domains are being built.
+WorkflowHub [10] is a recent registry of 800+ computa-
+tional workflows. Our dataset provides no insight into this type
+of workflow, thus WorkflowHub is inherently different from
+our work, and both may be of interest to the HPC community.
+Others have analyzed specific cloud architectures for
+edge [11]–[13] and HPC [14]–[16], but these have only looked
+at single scenarios and not at a large set of real architectures.
+Our study complements these works, with a novel characteri-
+zation of real HPC and edge architectures in AWS.
+VI. C ONCLUSIONS
+We analyzed a recent dataset of 396 cloud architectures
+and generated a curated set of architectures that contain HPC
+or edge components. To the best of our knowledge, this
+resulting dataset is the first dataset of real cloud architectures
+(in AWS) pertaining to these communities. We characterized
+and analyzed the architectures, seeking to understand how
+industry builds their HPC and edge solutions in the cloud.
+From this, we distil several insights that we hope will be
+useful to practitioners and r
+
+Proposed plan:
+- Question: How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+- Hypothesis: An LLM-based agent can generate more efficient task scheduling policies for distributed HPC applications on hybrid cloud/edge infrastructure compared to traditional heuristics. By reasoning over textual descriptions of the computational workflow (as a DAG) and the heterogeneous environment's state (node specs, network topology), the LLM can produce schedules that better optimize for makespan (total execution time) and data locality.
+- Method: This experiment will be conducted within a Python-based discrete-event simulator to model a hybrid cloud/edge computing environment. 
+
+**Assumptions:**
+1. We assume that a complex distributed HPC application can be accurately abstracted as a Directed Acyclic Graph (DAG), where nodes represent computational tasks and edges represent data dependencies.
+2. We assume that the performance characteristics of heterogeneous compute nodes (cloud servers, edge devices) and the network links connecting them can be modeled with sufficient fidelity for comparative analysis.
+
+**Method:**
+1. **Environment & Workflow Synthesis:** A fixed hybrid infrastructure will be defined (e.g., 2 powerful cloud nodes, 10 heterogeneous edge nodes) with static network properties. A suite of 50 synthetic DAGs representing different HPC workloads (e.g., I/O-bound, compute-bound, parallel fan-out) will be generated.
+2. **Policy Generation:** For each DAG, we will generate a task placement schedule (a mapping of each task to a specific node) using three different methods: two baseline heuristics (e.g., placing all tasks on the fastest cloud node; random placement) and the experimental LLM-based method.
+3. **LLM Interaction:** The LLM-based scheduler will function by formatting the entire problem—the DAG structure, task requirements, node specifications, and network topology—into a detailed text prompt. An LLM agent (`LLMAgent`) will be queried with this prompt, which instructs it to return a JSON object representing the task-to-node assignment.
+4. **Simulation & Measurement:** Each generated schedule will be executed within the simulator for its corresponding DAG. The simulation will run until the workflow is complete, recording the key metrics: makespan, total data transferred, and computational cost.
+5. **Analysis:** The performance metrics from the LLM-generated schedules will be statistically compared against the metrics from the baseline schedulers across the entire set of workflows. This will allow us to evaluate the hypothesis and identify the types of workloads where the LLM approach provides the most significant advantage.
+- Metrics: ['Makespan (Primary): To measure the overall speed and efficiency of the schedule. A lower makespan is better.', 'Data Transfer Volume (Secondary): To measure network overhead. Lower is better, indicating good data locality.', 'Computational Cost (Secondary): To measure the total resource consumption, acting as a proxy for financial cost. Lower is better.']
+- Variables: {'independent': ['Task Scheduling Policy Generator: The algorithm used to assign tasks to compute nodes. This will include: ', '1. LLM-based scheduler (the experimental group).', "2. Heuristic-based baseline scheduler (e.g., 'Greedy-Fastest-Node', which assigns all tasks to the most powerful compute node).", "3. Heuristic-based baseline scheduler (e.g., 'Random', which assigns tasks to nodes randomly)."], 'dependent': ['Workflow Makespan (seconds): Total simulated time from the start of the first task to the completion of the final task.', 'Total Data Transfer Volume (Gigabytes): The sum of all data moved between different compute nodes during the workflow execution.', "Total Computational Cost (Core-hours): The sum of each task's execution time multiplied by the number of cores on its assigned node."], 'constants': ['Simulated Infrastructure Topology: The fixed set of cloud and edge nodes, their computational specifications (e.g., core count, performance factor), and the network characteristics (latency, bandwidth) between them.', 'Set of HPC Workflows: A predefined collection of synthetic computational workflows, represented as Directed Acyclic Graphs (DAGs), with varying complexities, task sizes, and data dependencies.', 'Simulation Model: The underlying discrete-event simulation logic that calculates task execution times and data transfer delays.']}
+
+Respond in markdown with sections:
+- Checks
+- Detected issues
+- Suggested fixes
+
+
+=== RESPONSE ===
+### Checks
+
+1.  **Consistency with Prior Work:** The proposed experiment is consistent with the provided research context. The cited paper ([FAISS:2508.01494v1](https://arxiv.org/abs/2508.01494)) characterizes the static architecture of existing HPC and edge systems on AWS but explicitly states, "we did not look into how applications in the edge or HPC domains are being built." This proposal directly addresses that gap by investigating the dynamic scheduling of computational workflows (represented as DAGs) on such hybrid infrastructures. It is a logical and complementary next step to the characterization study.
+
+2.  **Experimental Design:** The overall experimental design using a discrete-event simulator is sound for this type of research question. The use of DAGs to represent HPC workflows is standard practice. The defined independent, dependent, and constant variables are clear and appropriate for testing the hypothesis. The primary metric, makespan, is a standard and crucial performance indicator for workflow scheduling.
+
+### Detected issues
+
+1.  **Missing Strong Baseline:** The proposed baseline schedulers ('Greedy-Fastest-Node' and 'Random') are too simplistic and represent strawman arguments. The 'Greedy-Fastest-Node' policy ignores the potential for parallelism and the value of edge compute, effectively centralizing the entire workflow. 'Random' placement is not a serious contender. A positive result against these baselines would not be compelling, as it fails to demonstrate an advantage over established, state-of-the-art scheduling heuristics for heterogeneous systems.
+
+2.  **Simplistic LLM Interaction Model:** The proposal suggests formatting the entire problem (DAG structure, node specs, network topology) into a single, large text prompt. For any non-trivial workflow, this prompt could become excessively large, potentially exceeding the LLM's context window, increasing cost and latency, and leading to a degradation in reasoning quality. This "one-shot" generation approach does not allow for any feedback or adaptation.
+
+3.  **Lack of Realism in Workload Generation:** The plan mentions generating 50 synthetic DAGs representing different workload types (I/O-bound, compute-bound), which is a good start. However, it lacks specificity on how these DAGs will be generated. If the synthetic workflows do not realistically model the structure and characteristics of real HPC/edge applications, the external validity of the results will be low.
+
+### Suggested fixes
+
+1.  **Incorporate a State-of-the-Art Heuristic Baseline:**
+    *   **Concrete Fix:** Replace or augment the weak baselines with a well-established algorithm from the DAG scheduling literature. The most common and appropriate choice is the **Heterogeneous Earliest Finish Time (HEFT)** algorithm.
+    *   **Implementation:**
+        1.  Add a third baseline scheduler: `"4. Heuristic-based baseline scheduler (e.g., 'HEFT')"`
+        2.  The HEFT algorithm involves two phases:
+            *   **Task Prioritization:** Calculate an "upward rank" for each task, which is a priority based on the critical path of computation and communication costs from that task to the exit node.
+            *   **Processor Selection:** Schedule tasks in order of their priority. For each task, evaluate its earliest possible finish time on every available node (cloud and edge) and assign it to the node that minimizes this time.
+    *   **Justification:** Comparing the LLM agent against HEFT provides a much stronger and more credible evaluation. HEFT is a high-performance heuristic that intelligently considers both computation and communication costs, making it a standard benchmark in scheduling research.
+
+2.  **Refine and Justify the LLM Interaction Model:**
+    *   **Concrete Fix:** Acknowledge the limitations of the single-prompt approach and scope the experiment accordingly.
+    *   **Implementation:** In the "Method" section, add a note: "We acknowledge that a single, large prompt may not scale to very large problems. This study will focus on workflows of a size that fits within the LLM's context window. We will report the typical prompt size used. This 'global' scheduling approach will be compared against traditional heuristics that also have a complete view of the problem."
+    *   **Alternative (for future work or a more advanced experiment):** "For future work, a more advanced agent could be designed to schedule tasks sequentially. The agent would be prompted with the set of 'ready' tasks and the current system state, and it would decide the placement for one task at a time, receiving feedback before the next decision."
+
+3.  **Ground Synthetic Workloads in Reality:**
+    *   **Concrete Fix:** Base the synthetic DAG generation process on parameters from established scientific workflow models or real-world application structures.
+    *   **Implementation:** In the "Environment & Workflow Synthesis" section, specify the generation methodology. For example: "The suite of 50 synthetic DAGs will be generated using a workflow generator (e.g., [DAGGEN](https://github.com/frs69wq/daggen)) that allows control over key parameters found in real-world scientific workflows like Montage, LIGO, and CyberShake. We will vary parameters such as the number of tasks (e.g., 20-100), the Communication-to-Computation Ratio (CCR) (e.g., 0.1, 1.0, 10.0), and structural properties like fat-in/fat-out to create a diverse and representative test suite."

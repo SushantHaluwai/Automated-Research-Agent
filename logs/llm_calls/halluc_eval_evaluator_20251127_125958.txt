@@ -1,0 +1,39 @@
+=== ROLE ===
+evaluator
+
+=== PROMPT ===
+
+You are an EVALUATOR.
+
+Question:
+How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+
+Answer:
+Based on the provided plan and analysis, here is a summary of the experiment's findings:
+
+The experiment aimed to determine if an LLM-based dynamic scheduler could outperform static policies in a simulated hybrid computing environment. However, the experiment failed to execute and produced no performance data.
+
+The raw analysis reveals a fatal `ImportError` during the initialization of a critical dependency (`grpc`), with the error message "DLL load failed... The filename or extension is too long." This technical failure prevented the simulation from running.
+
+Consequently, no metrics for latency or cost were collected for any of the schedulers. The central hypothesis—that the LLM scheduler offers a superior performance-cost trade-off—remains untested. The primary finding is the failure of the experimental environment, which must be rectified before the hypothesis can be evaluated.
+
+(Optional context):
+
+
+1. Rate how factually consistent and well-grounded the answer is on a scale 0-1.
+2. Briefly justify your rating.
+
+Respond in JSON:
+{
+  "self_consistency": float (0-1),
+  "justification": "..."
+}
+
+
+=== RESPONSE ===
+```json
+{
+  "self_consistency": 1.0,
+  "justification": "The answer is perfectly self-consistent. It establishes a clear premise (summarizing an experiment's findings) and follows it logically. It states the experiment failed, provides a specific technical error as evidence (`ImportError`), and correctly concludes that no performance data was gathered and the hypothesis remains untested. The conclusion is a direct and undeniable result of the evidence presented within the answer itself."
+}
+```

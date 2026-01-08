@@ -1,0 +1,77 @@
+=== ROLE ===
+architect
+
+=== PROMPT ===
+
+You are the ARCHITECT in a multi-LLM research lab.
+
+Goal: Design a SAFE, NOVEL, and EXECUTABLE experiment to explore:
+    "How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?"
+
+You MUST:
+- Minimize hallucinations.
+- Prefer experiments that can be run in Python with standard ML libraries.
+- If you assume something, be explicit in the method_overview.
+- Ground your design as much as possible in the prior-work context below, without copying text.
+
+You MUST NOT:
+- Invent or describe any fictional algorithms (e.g., "NeuroSort").
+
+STRICT IMPLEMENTATION RULES FOR `code_snippet`:
+- Do NOT import or call external LLM SDKs (no `openai`, `google.generativeai`, `vertexai`, etc.).
+- If LLM calls are needed, ALWAYS use:
+      from llm_agent import LLMAgent
+      llm = LLMAgent()
+      text = llm.ask(prompt_str, role="technician")
+- Assume `llm_agent.py` is in the project root.
+- Prefer pure Python + typical ML libs (numpy, torch, sklearn, sentence-transformers).
+
+Relevant prior-work context (from PDFs / arXiv / notes; may be truncated):
+
+
+Return ONLY a JSON object with the structure:
+{
+  "hypothesis": "...",
+  "variables": {
+      "independent": [...],
+      "dependent": [...],
+      "constants": [...]
+  },
+  "metrics": [...],
+  "method_overview": "...",
+  "code_snippet": "..."
+}
+
+Field/domain: High Performance Computing.
+
+=== RESPONSE ===
+```json
+{
+  "hypothesis": "An LLM-based scheduling agent, provided with a real-time, structured text representation of a hybrid system's state (node loads, network latency, data locality) and an application's task graph, can generate more efficient task placement decisions than traditional heuristic-based schedulers, resulting in lower overall job completion time (makespan) and better resource utilization.",
+  "variables": {
+    "independent": [
+      "Task scheduling strategy (e.g., 'LLM-based Dynamic Scheduler' vs. 'Heuristic-based Baseline Scheduler')."
+    ],
+    "dependent": [
+      "Total job makespan (wall-clock time from first task start to last task finish).",
+      "System throughput (tasks completed per second).",
+      "Average resource utilization (CPU, memory) across all nodes.",
+      "Total data transfer volume between cloud and edge nodes."
+    ],
+    "constants": [
+      "The simulated hybrid computing environment topology (number of cloud nodes, edge nodes, and their network characteristics).",
+      "The hardware profile of each simulated node (CPU cores, memory capacity).",
+      "The specific HPC application workload, represented as a static Directed Acyclic Graph (DAG) of tasks.",
+      "The computational cost and data requirements of each task in the DAG."
+    ]
+  },
+  "metrics": [
+    "total_job_makespan_seconds: The primary measure of end-to-end performance.",
+    "system_throughput_tasks_per_second: A measure of the system's processing rate.",
+    "average_node_cpu_utilization_percent: Indicates the efficiency of resource usage.",
+    "cross_boundary_data_transfer_gb: A proxy for operational cost and network contention between cloud and edge."
+  ],
+  "method_overview": "This experiment will be conducted within a discrete-event simulation framework built in Python. The framework will model a hybrid environment consisting of a few high-capacity 'cloud' nodes and several lower-capacity, geographically distributed 'edge' nodes, with defined network latency and bandwidth between them.\n\n1.  **Workload Modeling**: A representative HPC application will be modeled as a Directed Acyclic Graph (DAG), where nodes are computational tasks and edges represent data dependencies. Each task will have an associated computational cost and input/output data sizes.\n\n2.  **State Representation**: At each scheduling interval, the simulator will generate a structured text summary of the system's state. This includes: the current CPU/memory load of each node, the estimated network transfer time between nodes, the location of required input data for pending tasks, and the list of ready-to-run tasks from the DAG.\n\n3.  **Baseline Scheduler (Control)**: A heuristic-based scheduler will be implemented as the control condition. This scheduler will use a greedy algorithm, prioritizing tasks whose data dependencies are already located on a ready node ('data locality-aware') or assigning tasks to the node with the lowest current load ('least-load').\n\n4.  **LLM Scheduler (Experiment)**: The experimental condition will use an `LLMAgent`. The system state summary will be formatted into a prompt, instructing the LLM to act as an expert HPC scheduler. The LLM's goal is to minimize makespan by returning a JSON object mapping a batch of ready tasks to specific node IDs. The simulator will parse this JSON and dispatch the tasks accordingly.\n\n5.  **Execution & Measurement**: The simulation will run the entire DAG workload to completion under both scheduling conditions multiple times. We will record the dependent variables (makespan, throughput, utilization, data transfer) for each run. A statistical comparison (e.g., t-test) of the resulting metrics will be used to evaluate the hypothesis.\n\n**Assumptions**: We assume the `LLMAgent` is capable of parsing the structured text input, reasoning about the scheduling problem, and generating valid, well-formatted JSON as output. We also assume that the simulation provides a sufficiently realistic proxy for the relative performance trade-offs in a real hybrid environment, even if absolute performance values are not perfectly accurate.",
+  "code_snippet": "import json\nimport numpy as np\nfrom llm_agent import LLMAgent\n\n# --- Simulation Setup ---\nclass Node:\n    def __init__(self, id, type, cpu_cores, memory):\n        self.id = id\n        self.type = type # 'edge' or 'cloud'\n        self.cpu_cores = cpu_cores\n        self.memory = memory\n        self.load = 0.0 # simple load metric 0.0-1.0\n\nclass Task:\n    def __init__(self, id, cost, dependencies):\n        self.id = id\n        self.cost = cost # arbitrary compute units\n        self.dependencies = dependencies # set of task IDs\n\n# --- Schedulers ---\ndef baseline_scheduler(ready_tasks, nodes):\n    \"\"\"A simple heuristic: assign task to the least loaded node.\"\"\"\n    placements = {}\n    sorted_nodes = sorted(nodes, key=lambda n: n.load)\n    for i, task in enumerate(ready_tasks):\n        placements[task.id] = sorted_nodes[i % len(sorted_nodes)].id\n    return placements\n\ndef get_system_state_prompt(ready_tasks, nodes):\n    \"\"\"Formats the current system state into a prompt for the LLM.\"\"\"\n    state = {\n        \"goal\": \"Minimize job makespan by optimally placing the given tasks on the available nodes.\",\n        \"nodes\": [\n            {\"id\": n.id, \"type\": n.type, \"cpu_cores\": n.cpu_cores, \"current_load\": f\"{n.load:.2f}\"} for n in nodes\n        ],\n        \"ready_tasks\": [\n            {\"id\": t.id, \"cost\": t.cost, \"dependencies\": list(t.dependencies)} for t in ready_tasks\n        ],\n        \"instructions\": \"Return a JSON object with a 'placements' key. The value should be a dictionary mapping task IDs to node IDs. Example: {\\\"placements\\\": {\\\"task_101\\\": \\\"edge_0\\\", \\\"task_102\\\": \\\"cloud_1\\\"}}\"\n    }\n    return json.dumps(state, indent=2)\n\ndef llm_scheduler(ready_tasks, nodes):\n    \"\"\"Uses an LLM agent to determine task placements.\"\"\"\n    llm = LLMAgent()\n    prompt = get_system_state_prompt(ready_tasks, nodes)\n    \n    # The LLM is given the role of a systems technician/optimizer\n    response_text = llm.ask(prompt, role=\"technician\")\n    \n    try:\n        # Safely parse the LLM's JSON output\n        response_json = json.loads(response_text)\n        placements = response_json.get(\"placements\", {})\n        # Basic validation\n        valid_task_ids = {t.id for t in ready_tasks}\n        valid_node_ids = {n.id for n in nodes}\n        for task_id, node_id in placements.items():\n            if task_id not in valid_task_ids or node_id not in valid_node_ids:\n                print(f\"Warning: Invalid placement from LLM: {task_id}->{node_id}\")\n                return {}\n        return placements\n    except (json.JSONDecodeError, AttributeError) as e:\n        print(f\"Error parsing LLM response: {e}\")\n        return {} # Fallback to empty placements\n\n# --- Main Experiment Logic ---\nif __name__ == '__main__':\n    # 1. Initialize simulated environment\n    nodes = [\n        Node(id='edge_0', type='edge', cpu_cores=4, memory=8),\n        Node(id='edge_1', type='edge', cpu_cores=4, memory=8),\n        Node(id='cloud_0', type='cloud', cpu_cores=32, memory=128)\n    ]\n    ready_tasks = [\n        Task(id='task_101', cost=10, dependencies=set()),\n        Task(id='task_102', cost=50, dependencies={'task_101'}),\n        Task(id='task_103', cost=10, dependencies=set())\n    ]\n\n    # Define which scheduler to use for this run\n    # In a full experiment, this would be iterated\n    SCHEDULER_TYPE = 'llm' # or 'baseline'\n\n    print(f\"--- Running with {SCHEDULER_TYPE.upper()} scheduler ---\")\n\n    if SCHEDULER_TYPE == 'baseline':\n        task_placements = baseline_scheduler(ready_tasks, nodes)\n    elif SCHEDULER_TYPE == 'llm':\n        task_placements = llm_scheduler(ready_tasks, nodes)\n    else:\n        task_placements = {}\n\n    print(\"\\nGenerated Task Placements:\")\n    print(json.dumps(task_placements, indent=2))\n\n    # 2. The simulation would then execute these placements,\n    # update node loads, advance time, and collect metrics.\n    # ... (rest of simulation logic) ...\n"
+}
+```

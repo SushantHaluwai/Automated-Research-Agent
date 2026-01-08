@@ -1,0 +1,186 @@
+=== ROLE ===
+architect
+
+=== PROMPT ===
+
+You are the ARCHITECT in a multi-LLM research lab.
+
+Goal: Design a SAFE, NOVEL, and EXECUTABLE experiment to explore:
+    "How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?"
+
+You MUST:
+- Minimize hallucinations.
+- Prefer experiments that can be run in Python with standard ML libraries.
+- If you assume something, be explicit in the method_overview.
+- Ground your design as much as possible in the prior-work context below, without copying text.
+
+You MUST NOT:
+- Invent or describe any fictional algorithms (e.g., "NeuroSort").
+
+STRICT IMPLEMENTATION RULES FOR `code_snippet`:
+- Do NOT import or call external LLM SDKs (no `openai`, `google.generativeai`, `vertexai`, etc.).
+- If LLM calls are needed, ALWAYS use:
+      from llm_agent import LLMAgent
+      llm = LLMAgent()
+      text = llm.ask(prompt_str, role="technician")
+- Assume `llm_agent.py` is in the project root.
+- Prefer pure Python + typical ML libs (numpy, torch, sklearn, sentence-transformers).
+
+Relevant prior-work context (from PDFs / arXiv / notes; may be truncated):
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] stem, FSx, exists. For storage, second
+in popularity is FSx for HPC and NoSQL databases for edge.
+For HPC architectures, HPC-specific services like Batch and
+FSx are used in combination with computing (EC2, Lambda
+and EKS). From the edge-specific services, the most frequently
+used one is the CloudFront CDN, followed by IoT Core; other
+edge-specific services like Lambda@Edge and Greengrass are
+less popular. In fact, in-house and third-party edge services
+and devices can be more popular than the AWS-specific ones.
+HPC and Edge architectures have a slightly higher architec-
+tural complexity than non-HPC, non-edge architectures in the
+number of services and workflows present in them.
+In this work we make the following contributions:
+1) We curate and extend the recently released Cloudscape
+to compile a dataset of real industry HPC and edge
+architectures running on AWS,
+2) we provide a detailed characterization of real-world HPC
+and edge cloud architectures deployed on AWS,
+3) we discuss the implications of our findings, offering
+valuable insights for practitioners and researchers, and
+4) our data and code has been publicly released for others
+to easily build upon our work. 1
+The rest of this paper is organized as follows. Section II
+describes our curation and dataset enhancement process. In
+Section III we present the results of our characterization and
+analysis, and discuss several insights that stem from this study.
+In Section IV we discuss the limitations of our work (threats to
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] terization of the
+repositories. However, we did not look into how applications
+in the edge or HPC domains are being built.
+WorkflowHub [10] is a recent registry of 800+ computa-
+tional workflows. Our dataset provides no insight into this type
+of workflow, thus WorkflowHub is inherently different from
+our work, and both may be of interest to the HPC community.
+Others have analyzed specific cloud architectures for
+edge [11]–[13] and HPC [14]–[16], but these have only looked
+at single scenarios and not at a large set of real architectures.
+Our study complements these works, with a novel characteri-
+zation of real HPC and edge architectures in AWS.
+VI. C ONCLUSIONS
+We analyzed a recent dataset of 396 cloud architectures
+and generated a curated set of architectures that contain HPC
+or edge components. To the best of our knowledge, this
+resulting dataset is the first dataset of real cloud architectures
+(in AWS) pertaining to these communities. We characterized
+and analyzed the architectures, seeking to understand how
+industry builds their HPC and edge solutions in the cloud.
+From this, we distil several insights that we hope will be
+useful to practitioners and researchers. We have released our
+processing scripts to aid in reproducibility and facilitate re-use.
+REFERENCES
+[1] AWS Documentation, “AWS well-architected framework,” https:
+//docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html,
+last accessed: June 20, 2025.
+[2] S. Satija, C. Ye, R. Kosgi, A. Jain, R. Kankari
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] An Analysis of HPC and Edge
+Architectures in the Cloud
+Steven Santillan
+Escuela Superior Polit ´ecnica del Litoral, ESPOL
+Guayaquil, Ecuador
+steisant@fiec.espol.edu.ec
+Cristina L. Abad
+Escuela Superior Polit ´ecnica del Litoral, ESPOL
+Guayaquil, Ecuador
+cabad@fiec.espol.edu.ec
+Abstract—We analyze a recently published dataset of 396 real-
+world cloud architectures deployed on A WS, from companies
+belonging to a wide range of industries. From this dataset, we
+identify those architectures that contain HPC or edge components
+and characterize their designs. Specifically, we investigate the
+prevalence and interplay of A WS services within these archi-
+tectures, examine the types of storage systems employed, assess
+architectural complexity and the use of machine learning services,
+discuss the implications of our findings and how representative
+these results are of HPC and edge architectures in the cloud. This
+characterization provides valuable insights into current industry
+practices and trends in building robust and scalable HPC and
+edge solutions in the cloud continuum, and can be valuable for
+those seeking to better understand how these architectures are
+being built and to guide new research.
+Index Terms—HPC, edge computing, fog computing, cloud
+computing, architectures, workflows, A WS, cloud continuum.
+I. I NTRODUCTION
+As more types of workloads are moved into the cloud, it
+is important for practitioners and researchers to have a deep
+understanding of how these architectures ar
+
+[FAISS:2508.01494v1.An_Analysis_of_HPC_and_Edge_Architectures_in_the_Cloud.pdf] validity). Section V contextualizes our work within the related
+work of the community, explaining how we fill an important
+gap in knowledge regarding real HPC and edge deployments
+in the cloud. Finally, in Section VI we conclude.
+II. D ATASET
+Data source: We analyzed a subset of the recently released
+Cloudscape dataset [2]. This dataset has 396 cloud architec-
+tures built on AWS, belonging to 378 real businesses, small
+and large, from a diverse set of industries. The data was
+collected by a team from UW-Madison using a systematic
+process that involved watching videos published by AWS
+1See: https://github.com/disel-espol/hpc-and-edge-cloud-architectures/
+arXiv:2508.01494v1  [cs.DC]  2 Aug 2025
+from March 2019 to December 2023 on the “This is My
+Architecture” YouTube playlist, and manually curating and
+cataloguing the architectures described in the videos.
+Curation: We categorized each architecture in Cloudscape as
+HPC, edge, HPC+edge, or none, depending on whether they
+contained HPC or edge components/services or not.
+We obtained the list of high performance computing ( HPC)
+services from the AWS website [3] but removed EC2 from
+the list, as EC2 virtual mac
+
+Return ONLY a JSON object with the structure:
+{
+  "hypothesis": "...",
+  "variables": {
+      "independent": [...],
+      "dependent": [...],
+      "constants": [...]
+  },
+  "metrics": [...],
+  "method_overview": "...",
+  "code_snippet": "..."
+}
+
+Field/domain: High Performance computing.
+
+=== RESPONSE ===
+```json
+{
+  "hypothesis": "An LLM-based dynamic scheduler, provided with real-time system state (network latency, node utilization) and task characteristics (data size, computational complexity), can generate task placement policies that outperform static scheduling rules (e.g., 'always cloud' or 'always edge') in a simulated hybrid HPC/edge environment, achieving a superior trade-off between latency and computational cost.",
+  "variables": {
+    "independent": [
+      "Scheduling Policy: The method used to assign a task to a compute resource. Tested policies will be 'Static-Edge', 'Static-Cloud', and 'LLM-Dynamic'.",
+      "Simulated Network Latency to Cloud: The simulated round-trip time between edge and cloud resources, varied between low (e.g., 20ms) and high (e.g., 200ms) to test adaptability.",
+      "Simulated Edge Node Load: The current computational load on the edge nodes, varied between low and high."
+    ],
+    "dependent": [
+      "Average Task Completion Time (Latency): The mean time from task creation to completion, measured in seconds.",
+      "Total Simulated Monetary Cost: The cumulative cost of computation across all resources, based on predefined cost models for edge and cloud.",
+      "Composite Performance Score: A weighted score calculated as `w_latency * (1/Avg_Latency) + w_cost * (1/Total_Cost)` to evaluate the trade-off between speed and expense."
+    ],
+    "constants": [
+      "Simulated Hardware Profile: The fixed computational capabilities (e.g., GFLOPS) and cost-per-second for simulated edge and cloud nodes.",
+      "Workload Characteristics: The distribution of task sizes (data size, required operations) for the simulated HPC application.",
+      "LLM Agent Model: The specific underlying model and configuration accessed via `LLMAgent` remains constant throughout the experiment."
+    ]
+  },
+  "metrics": [
+    "Mean task latency (seconds)",
+    "Total computational cost (simulated currency units)",
+    "Composite performance score (dimensionless)"
+  ],
+  "method_overview": "This experiment will evaluate the effectiveness of an LLM as a dynamic task scheduler in a simulated hybrid cloud/edge HPC environment. \n\n1.  **Environment Simulation:** A Python-based simulator will model a simplified hybrid environment consisting of a cluster of edge nodes and a central cloud resource. The simulator will manage state, including network latency, node utilization, and calculate execution time and cost for given tasks based on their placement.\n\n2.  **Workload Generation:** A queue of representative HPC tasks (e.g., matrix multiplications of varying sizes) will be generated. Each task is defined by its data size and computational requirements.\n\n3.  **Scheduler Implementation:** Three distinct schedulers will be tested:\n    a.  `Static-Edge`: Always assigns tasks to an available edge node.\n    b.  `Static-Cloud`: Always assigns tasks to the cloud resource.\n    c.  `LLM-Dynamic`: For each task, this scheduler constructs a prompt containing the current system state (network latency, node loads) and the task's properties. It then queries an LLM via the `LLMAgent` interface, asking it to return the optimal placement ('edge' or 'cloud') in a structured JSON format. The LLM's decision is then executed in the simulation.\n\n4.  **Execution and Measurement:** The simulation will be run for a fixed number of tasks under different environmental conditions (e.g., high/low network latency) for each of the three schedulers. Key performance metrics (latency, cost) will be recorded for every completed task.\n\n5.  **Analysis:** The aggregated metrics for each scheduling policy will be compared to test the hypothesis that the LLM-Dynamic scheduler can adapt to changing conditions and provide a better overall performance-cost balance than the static policies.\n\n**Assumptions:**\n- We assume the `llm_agent.py` and `LLMAgent` class are implemented and can reliably parse prompts and return structured JSON output.\n- The simulated environment is a simplified but representative abstraction of a real hybrid system, modeling the most critical performance factors (compute speed, data transfer time, cost).\n- The HPC application workload is composed of divisible, independent tasks that can be scheduled one by one.",
+  "code_snippet": "import json\nimport numpy as np\nimport time\n\n# Assume llm_agent.py is in the project root\n# It contains a class LLMAgent with an ask() method.\nfrom llm_agent import LLMAgent\n\n# 1. Environment Simulation\nclass HybridHPCEnvironment:\n    \"\"\"Simulates a simple hybrid edge/cloud environment.\"\"\"\n    def __init__(self, cloud_latency_ms=50):\n        self.nodes = {\n            'edge': {'gflops': 100, 'cost_per_sec': 0.001, 'load': 0.0},\n            'cloud': {'gflops': 1000, 'cost_per_sec': 0.01, 'load': 0.0}\n        }\n        self.network_latency_sec = cloud_latency_ms / 1000.0\n\n    def get_state(self):\n        return {\n            'edge_load_percent': self.nodes['edge']['load'] * 100,\n            'cloud_load_percent': self.nodes['cloud']['load'] * 100,\n            'cloud_network_latency_ms': self.network_latency_sec * 1000\n        }\n\n    def execute_task(self, task, placement):\n        \"\"\"Simulates task execution and returns latency and cost.\"\"\"\n        node = self.nodes[placement]\n        data_transfer_time = self.network_latency_sec if placement == 'cloud' else 0\n        compute_time = task['gflops_required'] / node['gflops']\n        \n        total_latency = data_transfer_time + compute_time\n        total_cost = compute_time * node['cost_per_sec']\n        \n        # Simulate node being busy\n        self.nodes[placement]['load'] = np.clip(self.nodes[placement]['load'] + 0.5, 0, 1)\n        # Simulate load decay over time\n        for n in self.nodes: self.nodes[n]['load'] = np.clip(self.nodes[n]['load'] - 0.1, 0, 1)\n\n        return total_latency, total_cost\n\n# 2. Schedulers\ndef static_scheduler(task, state, placement='edge'):\n    return placement\n\ndef llm_dynamic_scheduler(task, state, llm_agent):\n    \"\"\"Uses an LLM to decide on task placement.\"\"\"\n    prompt = f\"\"\"\nYou are an expert HPC task scheduler for a hybrid edge-cloud environment.\nYour goal is to minimize latency and cost.\n\nCURRENT SYSTEM STATE:\n- Network latency to cloud: {state['cloud_network_latency_ms']:.0f} ms\n- Edge node utilization: {state['edge_load_percent']:.0f}%\n- Cloud node utilization: {state['cloud_load_percent']:.0f}%\n\nTASK TO SCHEDULE:\n- Data size: {task['data_mb']} MB\n- Computational requirement: {task['gflops_required']:.2f} GFLOPS\n\nBased on this information, decide the optimal placement. Your answer MUST be a single JSON object with one key, 'placement', and the value as either 'edge' or 'cloud'.\nExample: {{\"placement\": \"edge\"}}\n\"\"\"\n    try:\n        response_str = llm_agent.ask(prompt, role=\"technician\")\n        decision = json.loads(response_str)\n        if decision.get('placement') in ['edge', 'cloud']:\n            return decision['placement']\n    except (json.JSONDecodeError, AttributeError):\n        # Fallback in case of LLM error or malformed response\n        return 'edge' \n    return 'edge' # Default fallback\n\n# 3. Experiment Loop\ndef run_experiment(scheduler_type, num_tasks, cloud_latency):\n    print(f\"\\n--- Running Experiment: {scheduler_type} with {cloud_latency}ms latency ---\")\n    env = HybridHPCEnvironment(cloud_latency_ms=cloud_latency)\n    llm = LLMAgent() if scheduler_type == 'LLM-Dynamic' else None\n    \n    results = {'latencies': [], 'costs': []}\n    \n    for i in range(num_tasks):\n        # Generate a new task\n        task = {\n            'id': i,\n            'data_mb': np.random.uniform(1, 50),\n            'gflops_required': np.random.uniform(50, 500)\n        }\n        \n        current_state = env.get_state()\n        placement = ''\n        if scheduler_type == 'Static-Edge':\n            placement = static_scheduler(task, current_state, 'edge')\n        elif scheduler_type == 'Static-Cloud':\n            placement = static_scheduler(task, current_state, 'cloud')\n        elif scheduler_type == 'LLM-Dynamic':\n            placement = llm_dynamic_scheduler(task, current_state, llm)\n\n        latency, cost = env.execute_task(task, placement)\n        results['latencies'].append(latency)\n        results['costs'].append(cost)\n\n    avg_latency = np.mean(results['latencies'])\n    total_cost = np.sum(results['costs'])\n    print(f\"Average Latency: {avg_latency:.4f}s\")\n    print(f\"Total Cost: ${total_cost:.4f}\")\n    return avg_latency, total_cost\n\nif __name__ == '__main__':\n    # Run a full experimental sweep\n    for latency in [20, 200]: # Low and high latency scenarios\n        run_experiment('Static-Edge', num_tasks=50, cloud_latency=latency)\n        run_experiment('Static-Cloud', num_tasks=50, cloud_latency=latency)\n        run_experiment('LLM-Dynamic', num_tasks=50, cloud_latency=latency)\n"
+}
+```

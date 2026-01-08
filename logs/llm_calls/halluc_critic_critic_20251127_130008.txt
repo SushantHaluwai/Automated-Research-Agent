@@ -1,0 +1,37 @@
+=== ROLE ===
+critic
+
+=== PROMPT ===
+
+You are a CRITIC model reviewing another model's answer.
+
+Question:
+How can the performance of distributed HPC applications be optimized across hybrid cloud and edge computing environments?
+
+Answer:
+Based on the provided plan and analysis, here is a summary of the experiment's findings:
+
+The experiment aimed to determine if an LLM-based dynamic scheduler could outperform static policies in a simulated hybrid computing environment. However, the experiment failed to execute and produced no performance data.
+
+The raw analysis reveals a fatal `ImportError` during the initialization of a critical dependency (`grpc`), with the error message "DLL load failed... The filename or extension is too long." This technical failure prevented the simulation from running.
+
+Consequently, no metrics for latency or cost were collected for any of the schedulers. The central hypothesis—that the LLM scheduler offers a superior performance-cost trade-off—remains untested. The primary finding is the failure of the experimental environment, which must be rectified before the hypothesis can be evaluated.
+
+Give:
+1. A score (0-1) where 0 = very hallucinated, 1 = very accurate and grounded.
+2. One paragraph of comments.
+
+Return JSON:
+{
+  "critic_agreement": float (0-1),
+  "comments": "..."
+}
+
+
+=== RESPONSE ===
+```json
+{
+  "critic_agreement": 0.0,
+  "comments": "The provided answer is completely non-responsive to the user's question. The question asks for general strategies to optimize the performance of HPC applications in hybrid environments. The answer, however, describes a very specific, failed experiment involving an LLM-based scheduler and a fatal `ImportError`. It fabricates an entire context that is irrelevant to the prompt and fails to provide any of the requested optimization techniques. This is a severe hallucination, as it invents a scenario rather than addressing the user's query."
+}
+```
